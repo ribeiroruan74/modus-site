@@ -12,20 +12,18 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
-const title = `${siteConfig.name} | ${siteConfig.tagline}`;
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: { default: title, template: `%s | ${siteConfig.name}` },
+  title: { default: siteConfig.title, template: `%s | ${siteConfig.legalName}` },
   description: siteConfig.description,
-  applicationName: siteConfig.name,
+  applicationName: siteConfig.legalName,
   keywords: [
-    "Modus",
-    "tecnologia B2B",
+    "Modus Solutions",
+    "tecnologia para negócios",
     "sites institucionais",
-    "automação de processos",
     "inteligência artificial para empresas",
     "agentes de IA",
+    "automação de processos",
     "integração de sistemas",
     "pequenas e médias empresas",
   ],
@@ -34,11 +32,11 @@ export const metadata: Metadata = {
     type: "website",
     locale: siteConfig.locale,
     url: "/",
-    siteName: siteConfig.name,
-    title,
+    siteName: siteConfig.legalName,
+    title: siteConfig.title,
     description: siteConfig.description,
   },
-  twitter: { card: "summary_large_image", title, description: siteConfig.description },
+  twitter: { card: "summary_large_image", title: siteConfig.title, description: siteConfig.description },
   robots: { index: true, follow: true },
 };
 

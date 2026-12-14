@@ -102,3 +102,33 @@
   to { transform: translateX(-50%); }
 }
 .animate-marquee { animation: marquee 40s linear infinite; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float { animation: float 7s ease-in-out infinite; }
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-6%, 4%, 0) scale(1.08); }
+}
+.animate-drift { animation: drift 18s ease-in-out infinite; }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.animate-spin-slow { animation: spin-slow 70s linear infinite; }
+
+/* Pulso de dados percorrendo uma conexão */
+@keyframes flow-dash {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -120; }
+}
+.animate-flow-dash {
+  stroke-dasharray: 6 114;
+  animation: flow-dash 3.3s linear infinite;
+}
+
+/* Em telas pequenas, menos movimento contínuo */
+@media (max-width: 47.99rem) {
+  .animate-drift, .animate-spin-slow { animation: none; }
+}

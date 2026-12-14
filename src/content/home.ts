@@ -1,165 +1,167 @@
-/** Conteúdo editorial da página inicial. */
-import { Globe, Layers, Brain, Share2, LayoutGrid, type LucideIcon } from "lucide-react";
+/** Conteúdo editorial da página inicial. Nada aqui deve ser inventado: só fatos confirmados. */
+import { Globe, Layers, Brain, Workflow, type LucideIcon } from "lucide-react";
 
-export const pillars = [
+export type ProductKey = "web" | "care" | "ai" | "flow";
+
+/* ------------------------------------------------------------------ */
+/* Soluções: os três pilares                                           */
+/* ------------------------------------------------------------------ */
+
+export type Pillar = {
+  key: "web" | "ai" | "flow";
+  label: string;
+  title: string;
+  text: string;
+  benefits: string[];
+  cta: { label: string; href: string };
+};
+
+export const pillars: Pillar[] = [
   {
-    n: "01",
+    key: "web",
+    label: "WEB",
     title: "Presença digital",
-    text: "Sites e experiências digitais que fortalecem marcas e geram oportunidades.",
+    text: "Presença digital que transmite profissionalismo e transforma visitantes em oportunidades.",
+    benefits: ["Sites institucionais e landing pages", "Experiências pensadas para o celular", "Rápido, acessível e preparado para busca"],
+    cta: { label: "Ver projeto real", href: "#cases" },
   },
   {
-    n: "02",
-    title: "Inteligência operacional",
-    text: "Automações que eliminam tarefas repetitivas e conectam processos.",
-  },
-  {
-    n: "03",
+    key: "ai",
+    label: "AI",
     title: "Inteligência artificial",
-    text: "Soluções inteligentes para atendimento, vendas e produtividade.",
+    text: "Inteligência artificial aplicada ao atendimento, ao relacionamento e às operações.",
+    benefits: ["Atendimento que responde na hora", "Qualificação de contatos e oportunidades", "Contexto pronto para a sua equipe"],
+    cta: { label: "Experimentar Modus.AI", href: "/demos/modus-ai" },
   },
-] as const;
+  {
+    key: "flow",
+    label: "FLOW",
+    title: "Automação de processos",
+    text: "Automações que conectam ferramentas, organizam processos e reduzem tarefas manuais.",
+    benefits: ["Integração entre sistemas e planilhas", "Fluxos com etapas, regras e registros", "Menos retrabalho e cópia manual"],
+    cta: { label: "Experimentar Modus.Flow", href: "/demos/modus-flow" },
+  },
+];
 
-export type ProductKey = "web" | "care" | "ai" | "flow" | "hub";
+/* ------------------------------------------------------------------ */
+/* Produtos                                                            */
+/* ------------------------------------------------------------------ */
 
-export const products: {
+export type Product = {
   key: ProductKey;
   name: string;
   headline: string;
   text: string;
   model: string;
-  status?: "em-desenvolvimento";
   features: string[];
-}[] = [
+};
+
+export const products: Product[] = [
   {
     key: "web",
     name: "modus.web",
-    headline: "Sites e projetos digitais.",
-    text: "Desenvolvimento de sites institucionais, landing pages e experiências digitais personalizadas.",
-    model: "Compra única, sem mensalidade obrigatória.",
-    features: ["Sites institucionais", "Landing pages", "Experiências sob medida"],
-  },
-  {
-    key: "care",
-    name: "modus.care",
-    headline: "Seu site sempre atualizado.",
-    text: "Hospedagem, manutenção e acompanhamento contínuo por assinatura.",
-    model: "Assinatura.",
-    features: ["Hospedagem", "Manutenção", "Acompanhamento"],
+    headline: "Sites e experiências digitais.",
+    text: "Criação de sites institucionais, landing pages e experiências digitais sob medida, do conteúdo à publicação.",
+    model: "Projeto com compra única.",
+    features: ["Sites institucionais", "Landing pages", "Guias e experiências digitais"],
   },
   {
     key: "ai",
     name: "modus.ai",
-    headline: "Atendimento e vendas com inteligência artificial.",
-    text: "Agentes inteligentes para atendimento, qualificação de leads, suporte e relacionamento com clientes.",
+    headline: "Agentes inteligentes para atender e qualificar.",
+    text: "Agentes de IA para atendimento, qualificação de contatos e relacionamento, com passagem organizada para a sua equipe.",
     model: "Projeto sob medida.",
-    features: ["Atendimento", "Qualificação de leads", "Suporte", "Relacionamento"],
+    features: ["Atendimento", "Qualificação", "Relacionamento"],
   },
   {
     key: "flow",
     name: "modus.flow",
-    headline: "Automações e integração de processos.",
-    text: "Conecte ferramentas, automatize tarefas e elimine processos manuais.",
+    headline: "Processos que acontecem sozinhos.",
+    text: "Automação de processos e integração de ferramentas para que a informação circule sem retrabalho.",
     model: "Projeto sob medida.",
-    features: ["Integrações", "Automação de tarefas", "Fluxos conectados"],
+    features: ["Integrações", "Automação de tarefas", "Fluxos com regras"],
   },
   {
-    key: "hub",
-    name: "modus.hub",
-    headline: "Uma plataforma para gerenciar todas as soluções.",
-    text: "A visão da Modus para reunir sites, automações e agentes de IA em um único ambiente de gestão. Em desenvolvimento.",
-    model: "Em desenvolvimento.",
-    status: "em-desenvolvimento",
-    features: ["Visão unificada", "Gestão centralizada"],
+    key: "care",
+    name: "modus.care",
+    headline: "Sua presença digital, sempre em dia.",
+    text: "Gestão e manutenção contínua da presença digital: hospedagem, atualizações e acompanhamento por assinatura.",
+    model: "Assinatura.",
+    features: ["Hospedagem", "Manutenção", "Acompanhamento"],
   },
 ];
-
-export const solutions: {
-  problem: string;
-  solution: string;
-  detail: string;
-  product: ProductKey;
-}[] = [
-  {
-    problem: "Sua empresa perde oportunidades por demora no atendimento?",
-    solution: "Atendimento imediato, a qualquer hora.",
-    detail:
-      "Agentes de IA respondem dúvidas, qualificam contatos e encaminham para sua equipe quem está pronto para comprar.",
-    product: "ai",
-  },
-  {
-    problem: "Sua equipe ainda realiza tarefas repetitivas manualmente?",
-    solution: "Automação das rotinas que não precisam de pessoas.",
-    detail:
-      "Mapeamos as tarefas recorrentes e criamos fluxos automáticos para que o time foque no que gera valor.",
-    product: "flow",
-  },
-  {
-    problem: "Seus processos dependem de várias ferramentas desconectadas?",
-    solution: "Ferramentas integradas, dados em um só fluxo.",
-    detail:
-      "Conectamos sistemas, planilhas e plataformas para que a informação circule sem retrabalho nem cópia manual.",
-    product: "flow",
-  },
-  {
-    problem: "Seu site não representa a qualidade do seu negócio?",
-    solution: "Uma presença digital à altura da sua empresa.",
-    detail:
-      "Sites com design estratégico, rápidos e pensados para transformar visitantes em oportunidades reais.",
-    product: "web",
-  },
-  {
-    problem: "Você recebe muitos contatos e não consegue organizá-los?",
-    solution: "Contatos organizados desde a primeira mensagem.",
-    detail:
-      "Captura, triagem e registro automáticos de cada contato, com IA para priorizar e automações para distribuir.",
-    product: "ai",
-  },
-];
-
-export const steps = [
-  { n: "01", title: "Entendimento", text: "Conhecemos o negócio e identificamos oportunidades." },
-  { n: "02", title: "Estratégia", text: "Definimos a solução mais adequada para a necessidade da empresa." },
-  { n: "03", title: "Desenvolvimento", text: "Projetamos, desenvolvemos e implementamos a solução." },
-  { n: "04", title: "Evolução", text: "Acompanhamos os resultados e identificamos novas oportunidades de melhoria." },
-] as const;
-
-export const principles = [
-  {
-    title: "Simplicidade",
-    text: "Tecnologia deve reduzir a complexidade da operação, não acrescentar mais uma camada a ela.",
-  },
-  {
-    title: "Proximidade",
-    text: "Entendemos o negócio antes de propor qualquer solução. Cada projeto começa por uma conversa.",
-  },
-  {
-    title: "Inteligência aplicada",
-    text: "Design, automação e IA a serviço de resultados práticos: operar, atender e crescer melhor.",
-  },
-] as const;
-
-/**
- * Cases / projetos.
- * PENDENTE: adicione aqui projetos reais. Enquanto a lista estiver vazia,
- * a seção exibe espaços reservados identificados como "em breve".
- * Coloque as imagens em /public/cases/ (ex.: /cases/projeto-x.jpg).
- */
-export type CaseItem = {
-  name: string;
-  category: string;
-  description: string;
-  solution: string;
-  image?: string;
-  imageAlt?: string;
-  url?: string;
-};
-
-export const cases: CaseItem[] = [];
 
 export const productIcons: Record<ProductKey, LucideIcon> = {
   web: Globe,
   care: Layers,
   ai: Brain,
-  flow: Share2,
-  hub: LayoutGrid,
+  flow: Workflow,
 };
+
+/* ------------------------------------------------------------------ */
+/* Processo                                                            */
+/* ------------------------------------------------------------------ */
+
+export const steps = [
+  { n: "01", title: "Diagnóstico", text: "Entendemos a operação e identificamos oportunidades." },
+  { n: "02", title: "Estratégia", text: "Definimos a solução mais adequada ao negócio." },
+  { n: "03", title: "Desenvolvimento", text: "Construímos e implementamos a solução." },
+  { n: "04", title: "Evolução", text: "Acompanhamos os resultados e identificamos melhorias." },
+] as const;
+
+export const principles = [
+  { title: "Problema antes da ferramenta", text: "Cada projeto começa pela operação real do cliente, não por uma tecnologia escolhida de antemão." },
+  { title: "Simplicidade", text: "Tecnologia deve reduzir a complexidade do dia a dia, não acrescentar mais uma camada a ela." },
+  { title: "Evolução contínua", text: "Entregar é o começo. Acompanhamos o uso e ajustamos o que pode funcionar melhor." },
+] as const;
+
+/* ------------------------------------------------------------------ */
+/* Cases                                                               */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Para publicar um novo case: adicione um item com status "publicado",
+ * coloque as imagens em /public/cases/<slug>/ e descreva apenas o que foi
+ * entregue. Não inclua resultados, métricas ou depoimentos sem autorização.
+ */
+export type CaseItem = {
+  slug: string;
+  name: string;
+  category: string;
+  location?: string;
+  summary: string;
+  deliverables: string[];
+  products: ProductKey[];
+  /** Capturas de tela do produto real (formato celular). */
+  screens: { src: string; alt: string }[];
+  cover?: { src: string; alt: string };
+  url?: string;
+};
+
+export const cases: CaseItem[] = [
+  {
+    slug: "flat-do-mar",
+    name: "Flat do Mar",
+    category: "Hospitalidade · Guia digital",
+    location: "Muro Alto, Pernambuco",
+    summary:
+      "Guia digital para os hóspedes de um flat no Makia Beach Experience. Tudo o que a estadia pede, reunido em uma experiência pensada para o celular, com acesso por QR Code.",
+    deliverables: [
+      "Guia digital para hóspedes",
+      "Organização das informações da estadia",
+      "Experiência mobile-first",
+      "Acesso por QR Code",
+      "Hospedagem, praias, marés, gastronomia e passeios da região",
+    ],
+    products: ["web"],
+    screens: [
+      { src: "/cases/flat-do-mar/guia-inicio.webp", alt: "Tela inicial do guia do Flat do Mar no celular" },
+      { src: "/cases/flat-do-mar/guia-gastronomia.webp", alt: "Seção Onde comer do guia, com restaurantes próximos" },
+      { src: "/cases/flat-do-mar/guia-praias.webp", alt: "Seção Experiências e praias do guia" },
+    ],
+    cover: { src: "/cases/flat-do-mar/makia-piscina.webp", alt: "Piscina do Makia Beach Experience, onde fica o Flat do Mar" },
+  },
+];
+
+/** Projetos em andamento que ainda não podem ser divulgados. */
+export const casesInApproval = 1;

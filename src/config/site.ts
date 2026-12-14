@@ -8,13 +8,18 @@
  */
 export const siteConfig = {
   name: "Modus",
+  legalName: "MODUS SOLUTIONS",
   slogan: "Uma nova forma de fazer negócios.",
-  tagline: "Tecnologia para operar, atender e crescer.",
+  tagline: "Tecnologia para negócios.",
+  title: "MODUS SOLUTIONS — Tecnologia para negócios.",
   description:
-    "A Modus é uma empresa de tecnologia B2B que ajuda pequenas e médias empresas a modernizar suas operações com sites, automações, inteligência artificial e integração de processos.",
+    "Sites, inteligência artificial e automações para empresas que querem operar melhor, atender mais rápido e crescer com eficiência.",
 
-  /** URL pública do site (usada em SEO, Open Graph e sitemap). Defina NEXT_PUBLIC_SITE_URL no deploy. */
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  /**
+   * URL pública oficial (SEO, canonical, Open Graph e sitemap).
+   * Pode ser sobrescrita por NEXT_PUBLIC_SITE_URL quando houver domínio próprio.
+   */
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://modussolutions.vercel.app").replace(/\/$/, ""),
   locale: "pt_BR",
   /** Ano exibido no rodapé */
   copyrightYear: 2026,
@@ -48,12 +53,18 @@ export const siteConfig = {
   },
 
   nav: [
-    { label: "Produtos", href: "#produtos" },
     { label: "Soluções", href: "#solucoes" },
+    { label: "Produtos", href: "#produtos" },
+    { label: "Demonstrações", href: "#demonstracoes" },
     { label: "Cases", href: "#cases" },
     { label: "Sobre", href: "#sobre" },
     { label: "Contato", href: "#contato" },
   ],
+
+  demos: {
+    ai: "/demos/modus-ai",
+    flow: "/demos/modus-flow",
+  },
 } as const;
 
 export function whatsappHref(): string | null {

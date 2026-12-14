@@ -123,7 +123,7 @@ export function ContactForm() {
   });
 
   return (
-    <form noValidate onSubmit={onSubmit} className="grid gap-8 sm:grid-cols-2" aria-label="Solicitar uma proposta">
+    <form noValidate onSubmit={onSubmit} className="grid gap-8 sm:grid-cols-2" aria-label="Falar com a Modus">
       <div>
         {label("nome", "Nome")}
         <input {...aria("nome")} autoComplete="name" value={f.nome} onChange={(e) => set("nome", e.target.value)} className={`${fieldCls} ${line("nome")}`} placeholder="Seu nome" />
@@ -150,13 +150,11 @@ export function ContactForm() {
           <option value="" disabled className="bg-carbon text-graphite">
             Selecione uma solução
           </option>
-          {products
-            .filter((p) => p.status !== "em-desenvolvimento")
-            .map((p) => (
-              <option key={p.key} value={p.name} className="bg-carbon text-soft">
-                {p.name}: {p.headline}
-              </option>
-            ))}
+          {products.map((p) => (
+            <option key={p.key} value={p.name} className="bg-carbon text-soft">
+              {p.name}: {p.headline}
+            </option>
+          ))}
           <option value="Ainda não sei" className="bg-carbon text-soft">
             Ainda não sei, quero conversar
           </option>
@@ -184,10 +182,10 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="clip-corner group inline-flex min-h-14 shrink-0 whitespace-nowrap items-center justify-center gap-3 bg-lime px-8 font-medium text-carbon transition-colors duration-300 [--cut:12px] hover:bg-soft disabled:opacity-60"
+          className="group inline-flex min-h-14 shrink-0 items-center justify-center gap-3 whitespace-nowrap rounded-full bg-lime px-8 font-medium text-carbon transition-[background-color,box-shadow] duration-300 hover:bg-soft hover:shadow-[0_0_0_6px_rgb(213_250_114/0.12)] disabled:opacity-60"
         >
           {status === "sending" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}
-          {status === "sending" ? "Enviando..." : "Solicitar uma proposta"}
+          {status === "sending" ? "Enviando..." : "Falar com a Modus"}
           {status !== "sending" ? (
             <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
           ) : null}
@@ -196,19 +194,19 @@ export function ContactForm() {
 
       <div aria-live="polite" className="sm:col-span-2">
         {status === "success" ? (
-          <p className="flex items-start gap-3 border border-lime/40 p-4 text-sm text-soft">
+          <p className="flex items-start gap-3 rounded-2xl border border-lime/40 p-4 text-sm text-soft">
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-lime" aria-hidden />
             Recebemos sua solicitação. Nossa equipe entrará em contato em breve.
           </p>
         ) : null}
         {status === "error" ? (
-          <p className="flex items-start gap-3 border border-red-400/40 p-4 text-sm text-soft">
+          <p className="flex items-start gap-3 rounded-2xl border border-red-400/40 p-4 text-sm text-soft">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-300" aria-hidden />
             Não foi possível enviar agora. Tente novamente em instantes.
           </p>
         ) : null}
         {status === "not-configured" ? (
-          <p className="flex items-start gap-3 border border-line-strong p-4 text-sm text-soft/80">
+          <p className="flex items-start gap-3 rounded-2xl border border-line-strong p-4 text-sm text-soft/80">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-graphite" aria-hidden />
             Os dados estão corretos, mas o envio do formulário ainda não foi configurado, então sua mensagem não foi
             enviada.

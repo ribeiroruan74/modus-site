@@ -5,11 +5,12 @@ import { ArrowUpRight } from "lucide-react";
 type Variant = "primary" | "outline" | "ghost";
 
 const base =
-  "group relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden px-6 text-[0.9375rem] font-medium tracking-[-0.01em] transition-[color,background-color,border-color,transform] duration-300 ease-[cubic-bezier(.16,1,.3,1)] active:scale-[0.98] select-none";
+  "group relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden rounded-full px-6 text-[0.9375rem] font-medium tracking-[-0.01em] transition-[color,background-color,border-color,transform,box-shadow] duration-300 ease-[cubic-bezier(.16,1,.3,1)] active:scale-[0.98] select-none";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-lime text-carbon hover:bg-soft clip-corner [--cut:12px]",
-  outline: "border border-line-strong text-soft hover:border-lime hover:text-lime",
+  primary:
+    "bg-lime text-carbon hover:bg-soft hover:shadow-[0_0_0_6px_rgb(213_250_114/0.12)]",
+  outline: "border border-line-strong bg-carbon/40 text-soft backdrop-blur-sm hover:border-lime hover:text-lime",
   ghost: "text-soft hover:text-lime px-0",
 };
 
