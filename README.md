@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Modus · Site institucional
 
-## Getting Started
+Landing page institucional da Modus. *Uma nova forma de fazer negócios.*
 
-First, run the development server:
+## Stack
+- Next.js 16 (App Router, páginas estáticas) + React 19 + TypeScript
+- Tailwind CSS 4 (tokens da marca em `src/app/globals.css`)
+- Framer Motion (animações; respeita `prefers-reduced-motion`)
+- Lucide Icons
+- Fontes Space Grotesk e Inter via `next/font` (auto-hospedadas)
 
+## Rodar
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Estrutura
+```
+src/
+  app/                 layout (SEO/metadados), página, OG image, ícone, robots, sitemap
+  config/site.ts       CONTATOS, REDES, LINKS E INTEGRAÇÕES (editar aqui)
+  content/home.ts      textos: pilares, produtos, soluções, etapas, princípios, CASES
+  components/
+    brand/             símbolo e logotipo Modus
+    graphics/          edifício (hero), padrão gráfico, ilustrações dos produtos
+    layout/            Header, Footer, MotionProvider
+    sections/          Hero, Proposta, Produtos, Soluções, Processo, Cases, Sobre, Contato
+    ui/                Button, Reveal, SectionHeader
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Pendências de configuração
+Nenhum dado de contato foi inventado. Preencha em `src/config/site.ts` (ou `.env`):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Item | Onde | Comportamento enquanto vazio |
+|---|---|---|
+| URL do site | `NEXT_PUBLIC_SITE_URL` | SEO usa `http://localhost:3000` |
+| Endpoint do formulário | `NEXT_PUBLIC_FORM_ENDPOINT` | valida os campos e avisa que o envio não está configurado (não simula sucesso) |
+| WhatsApp | `contact.whatsapp` | botão "Falar pelo WhatsApp" leva ao formulário |
+| E-mail, telefone, endereço | `contact.*` | não aparecem no rodapé |
+| Redes sociais | `social.*` | não aparecem no rodapé |
+| Cases reais | `cases` em `src/content/home.ts` + imagens em `public/cases/` | seção mostra 2 espaços "em documentação" |
+| Logotipo vetorial original | `src/components/brand/ModusSymbol.tsx` | símbolo vetorizado a partir do manual |
+| Foto do hero (opcional) | `src/components/graphics/ArchitectureVisual.tsx` | edifício desenhado em SVG |
