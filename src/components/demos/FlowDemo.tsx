@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Check, CircleAlert, Play, RotateCcw, Grip, Workflow } from "lucide-react";
 import { DemoShell } from "./DemoShell";
-import { emptyLead, sampleLead, type Lead } from "@/lib/demo";
+import { emptyLead, pendingLead, sampleLead, type Lead } from "@/lib/demo";
 
 type Status = "aguardando" | "executando" | "concluído" | "erro";
 type Node = { id: string; title: string; detail: string; x: number; y: number };
@@ -40,6 +40,11 @@ export function FlowDemo() {
   useEffect(() => () => { runToken.current++; }, []);
   const current = nodes.find(n => n.id === selected)!;
   const path = ["receive","analysis","decision",...(lead.qualified ? ["crm","notify"] : ["nurture"])];
+  function chooseScenario(next: Lead) {
+    runToken.current++;
+    setRunning(false); setStatuses(blank()); setLogs([]); setSelected("receive");
+    setLead(next); setFail(false);
+  }
   const addLog = (s: string) => setLogs(prev => [...prev, `${new Date().toLocaleTimeString("pt-BR")} · ${s}`]);
   const wait = (ms: number) => new Promise<void>(resolve => setTimeout(resolve,ms));
 
@@ -65,7 +70,7 @@ export function FlowDemo() {
     setRuns(prev => [{id:Date.now(),outcome,time:new Date().toLocaleTimeString("pt-BR")},...prev].slice(0,5));
     setRunning(false);
   }
-  function reset() { runToken.current++; setRunning(false); setStatuses(blank()); setLogs([]); setSelected("receive"); setNodes(initial); }
+  function reset() { runToken.current++; setRunning(false); setStatuses(blank()); setLogs([]); setSelected("receive"); setNodes(initial); setFail(false); pointer.current=null; }
   function onPointerDown(e: PointerEvent<HTMLButtonElement>, node: Node) {
     if (running) return;
     pointer.current = {id:node.id,x:e.clientX,y:e.clientY,startX:node.x,startY:node.y};
@@ -82,6 +87,11 @@ export function FlowDemo() {
           <div className="flex items-center gap-3"><Workflow className="text-lime" size={20}/><div><strong className="block font-display">Lead to Sale</strong><span className="text-xs text-graphite">Modus.AI → Modus.Flow</span></div></div>
           <div className="flex gap-2"><button type="button" onClick={reset} className="flex items-center gap-2 border border-line-strong px-3 py-2 text-sm hover:border-lime" aria-label="Reiniciar automação"><RotateCcw size={15}/> Reiniciar</button><button type="button" disabled={running} onClick={execute} className="flex items-center gap-2 bg-lime px-4 py-2 text-sm font-semibold text-carbon disabled:opacity-50"><Play size={15}/> {running ? "Executando" : "Executar"}</button></div>
         </div>
+        <fieldset className="flex flex-wrap items-center gap-2 border border-line p-3 text-xs"><legend className="px-2 text-graphite">Cenário de qualificação</legend>
+          <button type="button" onClick={() => chooseScenario(sampleLead)} disabled={running} aria-pressed={lead.qualified} className={`border px-3 py-2 disabled:opacity-50 ${lead.qualified ? "border-lime text-lime" : "border-line-strong"}`}>Qualificado → CRM e vendedor</button>
+          <button type="button" onClick={() => chooseScenario(pendingLead)} disabled={running} aria-pressed={!lead.qualified} className={`border px-3 py-2 disabled:opacity-50 ${!lead.qualified ? "border-lime text-lime" : "border-line-strong"}`}>Pendente → nutrição</button>
+          <span className="text-graphite">A seleção reinicia a execução atual.</span>
+        </fieldset>
         <div className="overflow-x-auto border border-line-strong bg-carbon-2" aria-label="Canvas da automação">
           <div className="relative h-[470px] w-[1230px] bg-[radial-gradient(circle,#777c7830_1px,transparent_1px)] bg-[length:20px_20px]">
             <svg className="absolute inset-0 h-full w-full pointer-events-none" aria-hidden="true">
@@ -106,7 +116,8 @@ export function FlowDemo() {
         <p className="eyebrow text-lime">Propriedades / etapa</p><h2 className="mt-3 font-display text-2xl">{current.title}</h2><p className="mt-3 text-sm leading-relaxed text-graphite">{current.detail}</p>
         <dl className="mt-6 divide-y divide-line border-y border-line text-sm"><div className="flex justify-between py-3"><dt className="text-graphite">Estado</dt><dd>{labels[statuses[selected]]}</dd></div><div className="flex justify-between py-3"><dt className="text-graphite">Tipo</dt><dd>{selected==="analysis"||selected==="decision" ? "Inteligência" : "Ação"}</dd></div></dl>
         <h3 className="mt-7 font-display text-lg">Contato da simulação</h3><p className="mt-3 text-sm text-soft/80">{lead.name || "Visitante sem nome"} · {lead.company || "Empresa não identificada"}</p><p className="mt-1 text-xs text-graphite">{lead.qualified ? "Qualificado: segue para CRM e vendedor." : "Pendente: segue para nutrição."}</p>
-        <label className="mt-7 flex cursor-pointer items-center gap-3 border border-line px-3 py-3 text-xs"><input type="checkbox" checked={fail} onChange={e=>setFail(e.target.checked)} disabled={running} className="accent-lime"/> Simular falha no CRM</label>
+        <label className={`mt-7 flex items-center gap-3 border border-line px-3 py-3 text-xs ${lead.qualified && !running ? "cursor-pointer" : "cursor-not-allowed opacity-45"}`}><input type="checkbox" checked={fail} onChange={e=>setFail(e.target.checked)} disabled={running || !lead.qualified} className="accent-lime"/> Simular falha no CRM</label>
+        {!lead.qualified && <p className="mt-2 text-xs text-graphite">Disponível apenas no caminho que passa pelo CRM.</p>}
         <Link href="/demos/modus-ai" className="mt-6 flex items-center justify-between text-sm text-lime hover:text-soft">Voltar à conversa AI <ArrowRight size={16}/></Link>
       </aside>
     </div>

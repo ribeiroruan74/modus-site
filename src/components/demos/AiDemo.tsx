@@ -5,11 +5,10 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, RotateCcw, Send, Sparkles } from "lucide-react";
 import { DemoShell } from "./DemoShell";
-import { emptyLead, interpret, type Lead } from "@/lib/demo";
+import { demoScenarios, emptyLead, interpret, type Lead } from "@/lib/demo";
 
 type Message = { id: number; role: "assistant" | "visitor"; text: string };
 const greeting: Message = { id: 0, role: "assistant", text: "Olá! Sou a demonstração da Modus.AI. Posso entender seu desafio e mostrar como um atendimento inteligente qualifica contatos. Como posso ajudar?" };
-const suggestions = ["Quero automatizar meu WhatsApp", "Recebo muitos leads e perco vendas", "Quanto custa um projeto?", "Preciso organizar agendamentos"];
 const fields: { key: keyof Lead; label: string }[] = [
   { key: "name", label: "Nome" }, { key: "company", label: "Empresa" }, { key: "email", label: "E-mail" },
   { key: "phone", label: "Telefone" }, { key: "interest", label: "Interesse" }, { key: "volume", label: "Volume" }, { key: "urgency", label: "Prazo" },
@@ -64,7 +63,7 @@ export function AiDemo() {
           <div ref={end}/>
         </div>
         <div className="border-t border-line p-4 sm:p-5">
-          <div className="mb-4 flex flex-wrap gap-2">{suggestions.map(s => <button key={s} type="button" disabled={typing} onClick={() => send(s)} className="border border-line-strong px-3 py-2 text-left text-xs text-soft/75 hover:border-lime hover:text-lime disabled:opacity-40">{s}</button>)}</div>
+          <div className="mb-4 flex flex-wrap gap-2" aria-label="Cenários de conversa">{demoScenarios.map(s => <button key={s.label} type="button" disabled={typing} onClick={() => send(s.prompt)} title={s.prompt} className="border border-line-strong px-3 py-2 text-left text-xs text-soft/75 hover:border-lime hover:text-lime disabled:opacity-40">{s.label}</button>)}</div>
           <form onSubmit={e => { e.preventDefault(); send(); }} className="flex gap-2"><input aria-label="Sua mensagem" value={input} onChange={e => setInput(e.target.value)} maxLength={500} placeholder="Escreva sua mensagem..." className="min-w-0 flex-1 border border-line-strong bg-carbon-2 px-4 py-3 text-sm outline-none placeholder:text-graphite focus:border-lime"/><button type="submit" disabled={!input.trim() || typing} aria-label="Enviar mensagem" className="flex w-12 items-center justify-center bg-lime text-carbon disabled:opacity-40"><Send size={18}/></button></form>
         </div>
       </section>
