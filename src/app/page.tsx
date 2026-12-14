@@ -21,6 +21,7 @@ const jsonLd = {
   url: siteConfig.url,
   logo: `${siteConfig.url}/icon.svg`,
   ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
+  ...(siteConfig.contact.whatsapp ? { telephone: `+${siteConfig.contact.whatsapp}` } : {}),
   ...(Object.values(siteConfig.social).some(Boolean)
     ? { sameAs: Object.values(siteConfig.social).filter(Boolean) }
     : {}),

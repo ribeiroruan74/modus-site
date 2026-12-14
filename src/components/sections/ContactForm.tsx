@@ -2,7 +2,7 @@
 
 import { useId, useState, type FormEvent } from "react";
 import { AlertCircle, ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { siteConfig, whatsappHref } from "@/config/site";
 import { products } from "@/content/home";
 
 type Fields = {
@@ -210,6 +210,15 @@ export function ContactForm() {
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-graphite" aria-hidden />
             Os dados estão corretos, mas o envio do formulário ainda não foi configurado, então sua mensagem não foi
             enviada.
+            {whatsappHref() ? (
+              <>
+                {" "}
+                <a href={whatsappHref() ?? undefined} target="_blank" rel="noopener noreferrer" className="text-lime underline-offset-4 hover:underline">
+                  Fale com a Modus pelo WhatsApp
+                </a>
+                .
+              </>
+            ) : null}
             {siteConfig.contact.email ? ` Escreva para ${siteConfig.contact.email}.` : ""}
           </p>
         ) : null}

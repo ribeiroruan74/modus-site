@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight, Clock, MapPin, QrCode } from "lucide-react";
+import { ArrowUpRight, Clock, MapPin } from "lucide-react";
 import { cases, casesInApproval, type CaseItem } from "@/content/home";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
@@ -65,8 +65,15 @@ function FeaturedCase({ c }: { c: CaseItem }) {
               ))}
             </span>
             {c.url ? (
-              <a href={c.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-lime hover:text-soft">
-                Ver projeto <ArrowUpRight className="h-4 w-4" aria-hidden />
+              <a
+                href={c.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-sm font-medium text-carbon transition-colors hover:bg-soft"
+                aria-label={`Ver o projeto ${c.name} (abre em nova aba)`}
+              >
+                Ver projeto ao vivo
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
               </a>
             ) : null}
           </div>
@@ -97,15 +104,6 @@ function FeaturedCase({ c }: { c: CaseItem }) {
             ) : null}
           </div>
 
-          <div className="absolute bottom-5 right-5 z-20 flex items-center gap-3 rounded-2xl border border-line-strong bg-carbon/85 p-2.5 pr-4 backdrop-blur-md sm:bottom-8 sm:right-8">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-lime text-carbon">
-              <QrCode className="h-5 w-5" aria-hidden />
-            </span>
-            <span className="text-xs leading-snug">
-              <strong className="block font-display text-sm font-medium">Acesso por QR Code</strong>
-              <span className="text-graphite">o guia abre direto no celular</span>
-            </span>
-          </div>
         </div>
       </div>
     </article>

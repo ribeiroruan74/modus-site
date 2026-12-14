@@ -145,12 +145,11 @@ export const cases: CaseItem[] = [
     category: "Hospitalidade · Guia digital",
     location: "Muro Alto, Pernambuco",
     summary:
-      "Guia digital para os hóspedes de um flat no Makia Beach Experience. Tudo o que a estadia pede, reunido em uma experiência pensada para o celular, com acesso por QR Code.",
+      "Guia digital para os hóspedes de um flat no Makia Beach Experience. Tudo o que a estadia pede, reunido em uma experiência pensada para o celular.",
     deliverables: [
       "Guia digital para hóspedes",
       "Organização das informações da estadia",
       "Experiência mobile-first",
-      "Acesso por QR Code",
       "Hospedagem, praias, marés, gastronomia e passeios da região",
     ],
     products: ["web"],
@@ -160,6 +159,7 @@ export const cases: CaseItem[] = [
       { src: "/cases/flat-do-mar/guia-praias.webp", alt: "Seção Experiências e praias do guia" },
     ],
     cover: { src: "/cases/flat-do-mar/makia-piscina.webp", alt: "Piscina do Makia Beach Experience, onde fica o Flat do Mar" },
+    url: "https://flat-do-mar.vercel.app/#makia",
   },
 ];
 

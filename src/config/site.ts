@@ -27,10 +27,10 @@ export const siteConfig = {
   contact: {
     /** PENDENTE: e-mail comercial. Ex.: "contato@seudominio.com.br" */
     email: "",
-    /** PENDENTE: telefone para exibição. Ex.: "+55 11 0000-0000" */
-    phone: "",
-    /** PENDENTE: WhatsApp apenas com dígitos, com DDI e DDD. Ex.: "5511900000000" */
-    whatsapp: "",
+    /** Telefone para exibição */
+    phone: "(81) 99902-1480",
+    /** WhatsApp apenas com dígitos, com DDI e DDD */
+    whatsapp: "5581999021480",
     /** Mensagem inicial enviada no WhatsApp */
     whatsappMessage: "Olá! Vim pelo site da Modus e gostaria de conversar sobre uma solução para minha empresa.",
     /** PENDENTE: endereço ou cidade de atuação */
