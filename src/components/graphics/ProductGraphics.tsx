@@ -172,32 +172,6 @@ function FlowGraphic({ active }: { active: boolean }) {
   );
 }
 
-function HubGraphic({ active }: { active: boolean }) {
-  return (
-    <svg viewBox="0 0 320 200" className="h-full w-full" fill="none" aria-hidden>
-      {[0, 1, 2, 3].map((i) => {
-        const x = 40 + (i % 2) * 130;
-        const y = 20 + Math.floor(i / 2) * 90;
-        return (
-          <motion.rect
-            key={i}
-            x={x + 0.5}
-            y={y + 0.5}
-            width="110"
-            height="72"
-            stroke={i === 0 ? lime : stroke}
-            strokeDasharray={i === 0 ? undefined : "4 5"}
-            fill={i === 0 ? "rgb(213 250 114 / 0.05)" : "transparent"}
-            initial={false}
-            animate={{ opacity: active ? 1 : i === 0 ? 1 : 0.6 }}
-            transition={{ duration: 0.5, delay: active ? i * 0.1 : 0 }}
-          />
-        );
-      })}
-    </svg>
-  );
-}
-
 export function ProductGraphic({ product, active }: { product: ProductKey; active: boolean }) {
   switch (product) {
     case "web":
@@ -208,7 +182,5 @@ export function ProductGraphic({ product, active }: { product: ProductKey; activ
       return <AiGraphic active={active} />;
     case "flow":
       return <FlowGraphic active={active} />;
-    case "hub":
-      return <HubGraphic active={active} />;
   }
 }
