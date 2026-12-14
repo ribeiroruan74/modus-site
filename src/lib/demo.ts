@@ -25,7 +25,7 @@ export const pendingLead: Lead = {
 };
 
 export const demoScenarios = [
-  { label: "Atendimento", prompt: "Quero automatizar o atendimento pelo WhatsApp" },
+  { label: "Atendimento", prompt: "Quero atender clientes pelo WhatsApp" },
   { label: "Vendas", prompt: "Recebo muitos leads e quero aumentar as vendas" },
   { label: "Agendamentos", prompt: "Preciso organizar agendamentos" },
   { label: "Valores", prompt: "Quanto custa um projeto?" },
