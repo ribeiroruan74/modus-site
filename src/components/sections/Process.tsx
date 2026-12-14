@@ -16,7 +16,7 @@ export function Process() {
       <div className="container-x">
         <SectionHeader id="processo-title" index="05" label="Como trabalhamos" title="Do diagnóstico à evolução contínua." />
 
-        <ol ref={ref} className="relative mt-16 grid gap-10 md:mt-24 md:grid-cols-4 md:gap-6">
+        <ol ref={ref} className="relative mt-16 grid grid-cols-1 gap-10 md:mt-24 md:grid-cols-4 md:gap-6">
           {/* trilho de progresso */}
           <span aria-hidden className="absolute left-[11px] top-2 h-[calc(100%-1rem)] w-px bg-line-strong md:left-0 md:top-[11px] md:h-px md:w-full" />
           <motion.span

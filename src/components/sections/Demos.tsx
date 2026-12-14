@@ -52,7 +52,7 @@ export function Demos() {
             <Reveal key={key}>
               <article
                 aria-labelledby={`demo-${key}`}
-                className="grid items-center gap-10 overflow-hidden rounded-[2rem] border border-line bg-carbon-2/50 p-6 sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-12"
+                className="grid grid-cols-1 items-center gap-10 overflow-hidden rounded-[2rem] border border-line bg-carbon-2/50 p-6 sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-12"
               >
                 <div className={`lg:col-span-5 ${i % 2 ? "lg:order-last" : ""}`}>
                   <p className="inline-flex items-center gap-2 rounded-full border border-line-strong px-3 py-1.5 font-display text-sm font-medium">

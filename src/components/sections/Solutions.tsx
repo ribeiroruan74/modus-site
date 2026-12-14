@@ -69,7 +69,7 @@ export function Solutions() {
           </svg>
         </div>
 
-        <div className="mt-12 grid gap-4 md:mt-0 md:grid-cols-3 md:gap-0 md:overflow-hidden md:rounded-3xl md:border md:border-line">
+        <div className="mt-12 grid grid-cols-1 gap-4 md:mt-0 md:grid-cols-3 md:gap-0 md:overflow-hidden md:rounded-3xl md:border md:border-line">
           {pillars.map((p, i) => {
             const Icon = icons[p.key];
             const external = p.cta.href.startsWith("/");

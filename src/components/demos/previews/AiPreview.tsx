@@ -70,7 +70,7 @@ export function AiPreview() {
     <div
       ref={ref}
       aria-hidden
-      className="grid overflow-hidden rounded-2xl border border-line-strong bg-carbon text-left shadow-2xl shadow-black/50 sm:grid-cols-[minmax(0,1fr)_200px]"
+      className="grid grid-cols-1 overflow-hidden rounded-2xl border border-line-strong bg-carbon text-left shadow-2xl shadow-black/50 sm:grid-cols-[minmax(0,1fr)_200px]"
     >
       <div className="flex min-w-0 flex-col">
         <div className="flex items-center gap-3 border-b border-line bg-carbon-2 px-4 py-3">

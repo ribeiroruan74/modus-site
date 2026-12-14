@@ -18,7 +18,7 @@ function ProductCard({ p, i }: { p: Product; i: number }) {
   const Icon = productIcons[p.key];
   const [brand, suffix] = p.name.split(".");
   return (
-    <Reveal delay={(i % 2) * 0.08} className={layout[p.key]}>
+    <Reveal delay={(i % 2) * 0.08} className={`min-w-0 ${layout[p.key]}`}>
       <article
         onPointerEnter={() => setActive(true)}
         onPointerLeave={() => setActive(false)}
@@ -41,9 +41,12 @@ function ProductCard({ p, i }: { p: Product; i: number }) {
           </span>
         </div>
         <div className="relative mx-7 mt-6 aspect-[16/9] md:mx-9">
-          <ProductGraphic product={p.key} active={active} />
+          {/* SVG fora do fluxo: evita que o Safari use o tamanho intrínseco dele no layout */}
+          <div className="absolute inset-0">
+            <ProductGraphic product={p.key} active={active} />
+          </div>
         </div>
-        <div className="mt-auto grid gap-5 px-7 pb-7 pt-6 md:px-9 md:pb-9">
+        <div className="mt-auto grid grid-cols-1 gap-5 px-7 pb-7 pt-6 md:px-9 md:pb-9">
           <div>
             <p className="font-display text-xl font-medium tracking-[-0.02em] text-soft">{p.headline}</p>
             <p className="mt-2 max-w-[52ch] text-sm leading-relaxed text-graphite md:text-base">{p.text}</p>
@@ -75,7 +78,7 @@ export function Products() {
           title="Produtos Modus."
           intro="Cada frente da Modus vira um produto com escopo claro. Você começa pelo que faz mais sentido agora e evolui quando precisar."
         />
-        <div className="mt-14 grid gap-4 md:mt-20 lg:grid-cols-12 lg:gap-5">
+        <div className="mt-14 grid grid-cols-1 gap-4 md:mt-20 lg:grid-cols-12 lg:gap-5">
           {products.map((p, i) => (
             <ProductCard key={p.key} p={p} i={i} />
           ))}

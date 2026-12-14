@@ -123,7 +123,7 @@ export function ContactForm() {
   });
 
   return (
-    <form noValidate onSubmit={onSubmit} className="grid gap-8 sm:grid-cols-2" aria-label="Falar com a Modus">
+    <form noValidate onSubmit={onSubmit} className="grid grid-cols-1 gap-8 sm:grid-cols-2" aria-label="Falar com a Modus">
       <div>
         {label("nome", "Nome")}
         <input {...aria("nome")} autoComplete="name" value={f.nome} onChange={(e) => set("nome", e.target.value)} className={`${fieldCls} ${line("nome")}`} placeholder="Seu nome" />

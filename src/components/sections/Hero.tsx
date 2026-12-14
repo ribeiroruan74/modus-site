@@ -45,7 +45,7 @@ export function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-carbon" />
       </div>
 
-      <div className="container-x grid items-center gap-10 pb-14 md:pb-20 lg:min-h-[calc(100svh-8rem)] lg:grid-cols-12 lg:gap-8">
+      <div className="container-x grid grid-cols-1 items-center gap-10 pb-14 md:pb-20 lg:min-h-[calc(100svh-8rem)] lg:grid-cols-12 lg:gap-8">
         {/* Palco do mascote */}
         <motion.div style={{ y: stageY }} className="order-first lg:order-last lg:col-span-5">
           <motion.div

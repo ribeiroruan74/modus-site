@@ -27,7 +27,7 @@ export function Footer() {
         Rodapé
       </h2>
       <div className="container-x">
-        <div className="grid gap-14 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Logo size={30} />
             <p className="mt-6 max-w-[24ch] font-display text-2xl font-medium leading-tight tracking-[-0.03em] text-soft/90">

@@ -48,7 +48,7 @@ export function Manifesto() {
           className="mt-8 max-w-[18ch] text-[clamp(2.4rem,6.6vw,6rem)] font-medium leading-[0.98] tracking-[-0.05em]"
         />
 
-        <div className="mt-14 grid gap-12 md:mt-20 lg:grid-cols-12">
+        <div className="mt-14 grid grid-cols-1 gap-12 md:mt-20 lg:grid-cols-12">
           <p
             ref={ref}
             className="font-display text-[clamp(1.35rem,2.7vw,2.25rem)] font-medium leading-[1.25] tracking-[-0.025em] lg:col-span-8 lg:col-start-5"
@@ -61,7 +61,7 @@ export function Manifesto() {
           </p>
         </div>
 
-        <ul className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:mt-24 md:grid-cols-3">
+        <ul className="mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-line bg-line md:mt-24 md:grid-cols-3">
           {frictions.map((f, i) => (
             <Reveal as="li" key={f.from} delay={i * 0.08} className="group bg-carbon p-6 md:p-8">
               <p className="text-sm text-graphite line-through decoration-graphite/60">{f.from}</p>
