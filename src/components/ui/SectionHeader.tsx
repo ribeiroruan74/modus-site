@@ -15,7 +15,7 @@ type Props = {
 /** Cabeçalho editorial de seção: índice + rótulo + título revelado por palavra. */
 export function SectionHeader({ index, label, title, intro, className = "", align = "split", id }: Props) {
   return (
-    <div className={`grid gap-6 lg:gap-10 ${align === "split" ? "lg:grid-cols-12" : ""} ${className}`}>
+    <div className={`grid grid-cols-1 gap-6 lg:gap-10 ${align === "split" ? "lg:grid-cols-12" : ""} ${className}`}>
       <Reveal className={align === "split" ? "lg:col-span-3 lg:pt-3" : ""}>
         <p className="eyebrow flex items-center gap-3">
           <span className="font-mono text-lime">{index}</span>

@@ -15,7 +15,7 @@ export function Contact() {
         aria-hidden
         className="pointer-events-none absolute bottom-[-30%] left-[-10%] -z-10 h-[60rem] w-[60rem] rounded-full bg-[radial-gradient(circle_at_center,rgb(213_250_114/0.08),transparent_60%)]"
       />
-      <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-10">
+      <div className="container-x grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <Reveal>
             <p className="eyebrow flex items-center gap-3">

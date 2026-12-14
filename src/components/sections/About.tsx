@@ -15,7 +15,7 @@ export function About() {
             className="pointer-events-none absolute -bottom-[9%] -right-[4%] w-[40%] max-w-[360px] text-carbon sm:w-[30%] lg:-bottom-[12%] lg:w-[24%]"
             eyeColor="#F5F5F0"
           />
-          <div className="relative grid gap-10 lg:grid-cols-12">
+          <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-12">
             <Reveal className="lg:col-span-3">
               <p className="flex items-center gap-3 font-display text-xs uppercase tracking-[0.18em] text-carbon/70">
                 <span className="font-mono">06</span>
@@ -44,7 +44,7 @@ export function About() {
             </div>
           </div>
 
-          <ul className="relative mt-14 grid gap-px overflow-hidden rounded-2xl bg-carbon/15 md:mt-20 md:grid-cols-3 lg:mr-[22%]">
+          <ul className="relative mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-2xl bg-carbon/15 md:mt-20 md:grid-cols-3 lg:mr-[22%]">
             {principles.map((p, i) => (
               <Reveal as="li" key={p.title} delay={i * 0.08} className="bg-lime p-6 md:p-7">
                 <p className="font-mono text-xs text-carbon/60">0{i + 1}</p>

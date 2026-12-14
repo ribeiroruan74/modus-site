@@ -19,6 +19,7 @@
 
 @layer base {
   html {
+    overflow-x: clip;
     background: var(--color-carbon);
     color: var(--color-soft);
     scroll-behavior: smooth;

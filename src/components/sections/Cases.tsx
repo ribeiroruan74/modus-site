@@ -29,7 +29,7 @@ function FeaturedCase({ c }: { c: CaseItem }) {
 
   return (
     <article ref={ref} aria-labelledby={`case-${c.slug}`} className="relative overflow-hidden rounded-[2rem] border border-line bg-carbon-2/60">
-      <div className="grid lg:grid-cols-12">
+      <div className="grid grid-cols-1 lg:grid-cols-12">
         <div className="relative z-10 flex flex-col p-7 sm:p-10 lg:col-span-5 lg:p-12">
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="rounded-full bg-lime px-3 py-1 font-medium text-carbon">Projeto real</span>
