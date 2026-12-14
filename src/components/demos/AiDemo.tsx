@@ -24,6 +24,20 @@ export function AiDemo() {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const end = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem("modus-demo-session");
+      if (saved) {
+        const state = JSON.parse(saved) as { messages: Message[]; lead: Lead; intent: string; history: string[] };
+        if (Array.isArray(state.messages) && state.messages.length && state.lead) {
+          setMessages(state.messages); setLead(state.lead); setIntent(state.intent); setHistory(state.history);
+        }
+      }
+    } catch { sessionStorage.removeItem("modus-demo-session"); }
+  }, []);
+  useEffect(() => {
+    if (!typing && messages.length > 1) sessionStorage.setItem("modus-demo-session", JSON.stringify({ messages, lead, intent, history }));
+  }, [messages, lead, intent, history, typing]);
   useEffect(() => { end.current?.scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "nearest" }); }, [messages, typing, reduced]);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
@@ -46,7 +60,7 @@ export function AiDemo() {
   function reset() {
     if (timer.current) clearTimeout(timer.current);
     setMessages([greeting]); setLead(emptyLead); setIntent("Explorando"); setHistory([]); setInput(""); setTyping(false);
-    sessionStorage.removeItem("modus-demo-lead");
+    sessionStorage.removeItem("modus-demo-lead"); sessionStorage.removeItem("modus-demo-session");
   }
   return <DemoShell kind="ai" title="modus.ai" description="Inteligência no primeiro contato. Converse com o agente e acompanhe a qualificação do lead em tempo real.">
     <div className="grid min-h-[620px] overflow-hidden border border-line-strong lg:grid-cols-[minmax(0,1fr)_340px]">
