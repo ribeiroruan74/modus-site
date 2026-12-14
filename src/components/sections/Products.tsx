@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 import { products, productIcons, type ProductKey } from "@/content/home";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ProductGraphic } from "@/components/graphics/ProductGraphics";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
 const layout: Record<ProductKey, string> = {
   web: "md:col-span-6 lg:col-span-7 lg:row-span-2",
@@ -105,6 +107,11 @@ function ProductCard({ p, index }: { p: (typeof products)[number]; index: number
             {p.model}
           </p>
         ) : null}
+        {(p.key === "ai" || p.key === "flow") && (
+          <Link href={`/demos/modus-${p.key}`} className="mt-6 inline-flex min-h-11 items-center gap-2 self-start border-b border-lime font-display text-sm text-lime hover:text-soft">
+            Explorar demonstração <ArrowUpRight size={16} aria-hidden />
+          </Link>
+        )}
       </div>
     </motion.article>
   );

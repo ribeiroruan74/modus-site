@@ -48,7 +48,7 @@ export function Footer() {
               <ul className="mt-5 space-y-3 text-sm">
                 {products.map((p) => (
                   <li key={p.key}>
-                    <a href="#produtos" className="font-display text-soft/70 transition-colors hover:text-lime">
+                    <a href={p.key === "ai" || p.key === "flow" ? `/demos/modus-${p.key}` : "#produtos"} className="font-display text-soft/70 transition-colors hover:text-lime">
                       {p.name}
                     </a>
                   </li>
