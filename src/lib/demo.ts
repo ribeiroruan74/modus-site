@@ -26,7 +26,7 @@ export function interpret(input: string, current: Lead): { lead: Lead; reply: st
   const email = t.match(/[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/)?.[0];
   const phone = t.match(/(?:\+?55\s?)?\(?\d{2}\)?\s?9?\d{4}[-\s]?\d{4}/)?.[0];
   const name = t.match(/(?:me chamo|meu nome é|sou a|sou o)\s+([A-Za-zÀ-ÿ]+(?:\s+[A-Za-zÀ-ÿ]+){0,2})/i)?.[1];
-  const company = t.match(/(?:empresa|negócio|da empresa|na empresa)\s+(?:é\s+|se chama\s+)?([A-Za-zÀ-ÿ0-9][\wÀ-ÿ .&-]{1,35})/i)?.[1];
+  const company = t.match(/(?:empresa|negócio|da empresa|na empresa)\s+(?:é\s+|se chama\s+)?([A-Za-zÀ-ÿ0-9][\wÀ-ÿ &-]{1,35})/i)?.[1];
   if (email) lead.email = email;
   if (phone) lead.phone = phone;
   if (name) lead.name = name.trim();
