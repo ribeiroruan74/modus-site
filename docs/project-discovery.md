@@ -20,8 +20,7 @@ Formulário rápido (uma etapa) na seção **Contato** da página inicial (`#con
 
 \* Supabase ou webhook: pelo menos um dos dois precisa estar configurado.
 
-Estado atual na Vercel (projeto modus-site): `SUPABASE_URL` e `SUPABASE_ANON_KEY` configuradas para **Preview**.
-Antes de publicar em produção, adicione as mesmas variáveis ao ambiente **Production**.
+Estado atual na Vercel (projeto modus-site): `SUPABASE_URL` e `SUPABASE_ANON_KEY` configuradas para **Preview** e **Production**.
 Nenhuma dessas variáveis usa `NEXT_PUBLIC_`, então nada vai para o navegador.
 
 ## Banco de dados
