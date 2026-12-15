@@ -10,10 +10,10 @@ export const siteConfig = {
   name: "Modus",
   legalName: "MODUS SOLUTIONS",
   slogan: "Uma nova forma de fazer negócios.",
-  tagline: "Tecnologia para negócios.",
-  title: "MODUS SOLUTIONS — Tecnologia para negócios.",
+  tagline: "Tecnologia que transforma a forma como empresas fazem negócios.",
+  title: "MODUS SOLUTIONS | Soluções Digitais, IA e Automação",
   description:
-    "Sites, inteligência artificial e automações para empresas que querem operar melhor, atender mais rápido e crescer com eficiência.",
+    "Desenvolvemos soluções tecnológicas para empresas: sites, plataformas digitais, inteligência artificial e automação de processos.",
 
   /**
    * URL pública oficial (SEO, canonical, Open Graph e sitemap).
@@ -38,13 +38,9 @@ export const siteConfig = {
   },
 
   /**
-   * PENDENTE: endpoint que recebe o formulário de proposta (POST JSON).
-   * Ex.: Formspree, Getform, uma API Route própria ou um webhook (n8n, Make, Zapier).
-   * Enquanto vazio, o formulário valida os dados mas NÃO simula envio.
+   * PENDENTE: perfis oficiais. Apenas os preenchidos aparecem no rodapé.
+   * O Project Discovery é configurado por variáveis de ambiente (docs/project-discovery.md).
    */
-  formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT || "",
-
-  /** PENDENTE: perfis oficiais. Apenas os preenchidos aparecem no rodapé. */
   social: {
     instagram: "",
     linkedin: "",
@@ -53,13 +49,14 @@ export const siteConfig = {
   },
 
   nav: [
+    { label: "Início", href: "#topo" },
     { label: "Soluções", href: "#solucoes" },
-    { label: "Produtos", href: "#produtos" },
-    { label: "Demonstrações", href: "#demonstracoes" },
-    { label: "Cases", href: "#cases" },
+    { label: "Projetos", href: "#projetos" },
     { label: "Sobre", href: "#sobre" },
     { label: "Contato", href: "#contato" },
   ],
+
+  cta: { label: "Fale sobre seu projeto", href: "#contato" },
 
   demos: {
     ai: "/demos/modus-ai",

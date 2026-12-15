@@ -19,8 +19,11 @@ export const metadata: Metadata = {
   applicationName: siteConfig.legalName,
   keywords: [
     "Modus Solutions",
-    "tecnologia para negócios",
+    "soluções tecnológicas para empresas",
+    "soluções digitais",
     "sites institucionais",
+    "plataformas web",
+    "sistemas personalizados",
     "inteligência artificial para empresas",
     "agentes de IA",
     "automação de processos",

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { siteConfig, whatsappHref } from "@/config/site";
-import { products } from "@/content/home";
+import { areas } from "@/content/home";
 import { Logo } from "@/components/brand/Logo";
 import { WORDMARK_DOT, WORDMARK_LETTERS, WORDMARK_VIEWBOX } from "@/components/brand/marks";
 
@@ -11,12 +11,10 @@ const socialLabels: Record<string, string> = {
   github: "GitHub",
 };
 
-const productHref: Record<string, string> = {
-  ai: siteConfig.demos.ai,
-  flow: siteConfig.demos.flow,
-};
+/** Links internos funcionam na home e nas demais páginas. */
+const toHome = (href: string, onHome: boolean) => (onHome ? href : `/${href}`);
 
-export function Footer() {
+export function Footer({ onHome = true }: { onHome?: boolean }) {
   const socials = Object.entries(siteConfig.social).filter(([, url]) => Boolean(url));
   const wa = whatsappHref();
   const { email, phone, address } = siteConfig.contact;
@@ -33,9 +31,16 @@ export function Footer() {
             <p className="mt-6 max-w-[24ch] font-display text-2xl font-medium leading-tight tracking-[-0.03em] text-soft/90">
               {siteConfig.slogan}
             </p>
-            <p className="mt-4 max-w-[40ch] text-sm leading-relaxed text-graphite">
-              Sites, inteligência artificial e automações para pequenas e médias empresas.
+            <p className="mt-4 max-w-[42ch] text-sm leading-relaxed text-graphite">
+              Empresa de soluções tecnológicas: desenvolvimento digital, inteligência artificial e automação de processos
+              para pequenas e médias empresas.
             </p>
+            <a
+              href={toHome(siteConfig.cta.href, onHome)}
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-sm font-medium text-carbon transition-colors hover:bg-soft"
+            >
+              {siteConfig.cta.label}
+            </a>
           </div>
 
           <nav aria-label="Rodapé" className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-7">
@@ -44,7 +49,7 @@ export function Footer() {
               <ul className="mt-5 space-y-3 text-sm">
                 {siteConfig.nav.map((n) => (
                   <li key={n.href}>
-                    <a href={n.href} className="text-soft/70 transition-colors hover:text-lime">
+                    <a href={toHome(n.href, onHome)} className="text-soft/70 transition-colors hover:text-lime">
                       {n.label}
                     </a>
                   </li>
@@ -52,15 +57,28 @@ export function Footer() {
               </ul>
             </div>
             <div>
-              <p className="eyebrow">Produtos</p>
+              <p className="eyebrow">Áreas de atuação</p>
               <ul className="mt-5 space-y-3 text-sm">
-                {products.map((p) => (
-                  <li key={p.key}>
-                    <Link href={productHref[p.key] ?? "#produtos"} className="font-display text-soft/70 transition-colors hover:text-lime">
-                      {p.name}
-                    </Link>
+                {areas.map((a) => (
+                  <li key={a.key}>
+                    <a href={toHome("#solucoes", onHome)} className="text-soft/70 transition-colors hover:text-lime">
+                      {a.name}
+                    </a>
                   </li>
                 ))}
+              </ul>
+              <p className="eyebrow mt-10">Demonstrações</p>
+              <ul className="mt-5 space-y-3 text-sm">
+                <li>
+                  <Link href={siteConfig.demos.ai} className="text-soft/70 transition-colors hover:text-lime">
+                    Modus.AI
+                  </Link>
+                </li>
+                <li>
+                  <Link href={siteConfig.demos.flow} className="text-soft/70 transition-colors hover:text-lime">
+                    Modus.Flow
+                  </Link>
+                </li>
               </ul>
             </div>
             <div className="col-span-2 sm:col-span-1">
@@ -73,18 +91,17 @@ export function Footer() {
                     </a>
                   </li>
                 ) : null}
-                {phone ? <li className="text-soft/70">{phone}</li> : null}
                 {wa ? (
                   <li>
                     <a href={wa} target="_blank" rel="noopener noreferrer" className="text-soft/70 hover:text-lime">
-                      WhatsApp
+                      WhatsApp {phone}
                     </a>
                   </li>
                 ) : null}
                 {address ? <li className="text-soft/70">{address}</li> : null}
                 <li>
-                  <a href="#contato" className="text-soft/70 hover:text-lime">
-                    Falar com a Modus
+                  <a href={siteConfig.url} className="text-soft/70 hover:text-lime">
+                    {siteConfig.url.replace(/^https?:\/\//, "")}
                   </a>
                 </li>
               </ul>
@@ -114,11 +131,16 @@ export function Footer() {
 
         <div className="mt-8 flex flex-col gap-3 border-t border-line py-8 text-xs text-graphite sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {siteConfig.copyrightYear} {siteConfig.legalName}. Todos os direitos reservados.
+            <span className="text-soft/80">{siteConfig.legalName}.</span> {siteConfig.slogan} © {siteConfig.copyrightYear}
           </p>
-          <a href="#topo" className="hover:text-lime">
-            Voltar ao topo ↑
-          </a>
+          <div className="flex items-center gap-6">
+            <Link href="/privacidade" className="hover:text-lime">
+              Política de privacidade
+            </Link>
+            <a href={onHome ? "#topo" : "#"} className="hover:text-lime">
+              Voltar ao topo ↑
+            </a>
+          </div>
         </div>
       </div>
     </footer>
