@@ -19,6 +19,9 @@ Formulário em cinco etapas na seção **Contato** da página inicial (`#contato
 | `DISCOVERY_WEBHOOK_SECRET` | não | Enviado no cabeçalho `X-Modus-Secret` |
 
 \* Supabase ou webhook: pelo menos um dos dois precisa estar configurado.
+
+Estado atual na Vercel (projeto modus-site): `SUPABASE_URL` e `SUPABASE_ANON_KEY` configuradas para **Preview**.
+Antes de publicar em produção, adicione as mesmas variáveis ao ambiente **Production**.
 Nenhuma dessas variáveis usa `NEXT_PUBLIC_`, então nada vai para o navegador.
 
 ## Banco de dados
