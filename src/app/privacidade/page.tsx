@@ -48,9 +48,9 @@ export default function PrivacyPage() {
               <h2>Quais dados coletamos</h2>
               <p>Quando você preenche o Project Discovery, recebemos:</p>
               <ul className="mt-4">
-                <li>área de interesse, principal desafio e detalhes que você escolher contar;</li>
-                <li>nome, segmento e porte da empresa;</li>
-                <li>nome do responsável, e-mail profissional e, se informados, WhatsApp e site da empresa;</li>
+                <li>área de interesse e a mensagem que você escolher escrever;</li>
+                <li>nome da empresa;</li>
+                <li>seu nome, seu WhatsApp e, se informado, seu e-mail;</li>
                 <li>data do envio, página de origem e parâmetros de campanha da URL (como utm_source), quando existirem;</li>
                 <li>registro do seu consentimento e da versão desta política.</li>
               </ul>

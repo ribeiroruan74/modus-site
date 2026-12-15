@@ -91,11 +91,10 @@ export function Footer({ onHome = true }: { onHome?: boolean }) {
                     </a>
                   </li>
                 ) : null}
-                {phone ? <li className="text-soft/70">{phone}</li> : null}
                 {wa ? (
                   <li>
                     <a href={wa} target="_blank" rel="noopener noreferrer" className="text-soft/70 hover:text-lime">
-                      WhatsApp
+                      WhatsApp {phone}
                     </a>
                   </li>
                 ) : null}

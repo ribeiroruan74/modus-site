@@ -6,8 +6,8 @@ import { MascotLive } from "@/components/brand/MascotLive";
 import { DiscoveryForm } from "@/components/discovery/DiscoveryForm";
 
 const notes = [
-  { Icon: Clock, text: "Cinco etapas rápidas, sem cadastro." },
-  { Icon: Sparkles, text: "Retornamos pelo contato que você informar." },
+  { Icon: Clock, text: "Leva menos de um minuto, sem cadastro." },
+  { Icon: Sparkles, text: "Retornamos pelo WhatsApp que você informar." },
   { Icon: ShieldCheck, text: "Seus dados são usados só para responder ao seu pedido." },
 ];
 

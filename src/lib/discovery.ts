@@ -80,44 +80,29 @@ export type DiscoveryErrors = Partial<Record<keyof DiscoveryData, string>>;
 const has = <T extends { value: string }>(opts: readonly T[], v: string) => opts.some((o) => o.value === v);
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-/** Campos validados em cada etapa (1 a 5). */
-export const stepFields: (keyof DiscoveryData)[][] = [
-  ["interest"],
-  ["challenge", "challengeOther"],
-  ["companyName", "segment", "companySize"],
-  ["contactName", "email", "whatsapp", "website"],
-  ["details", "consent"],
-];
-
 export function validateDiscovery(d: DiscoveryData): DiscoveryErrors {
   const e: DiscoveryErrors = {};
   if (!has(interestOptions, d.interest)) e.interest = "Escolha uma opção para continuar.";
-  if (!has(challengeOptions, d.challenge)) e.challenge = "Escolha o desafio principal.";
+  if (d.challenge && !has(challengeOptions, d.challenge)) e.challenge = "Opção inválida.";
   if (d.challenge === "other" && d.challengeOther.trim().length < 3) e.challengeOther = "Descreva o desafio em poucas palavras.";
   if (d.challengeOther.length > limits.challengeOther) e.challengeOther = `Use até ${limits.challengeOther} caracteres.`;
 
   if (d.companyName.trim().length < 2) e.companyName = "Informe o nome da empresa.";
   else if (d.companyName.length > limits.companyName) e.companyName = "Nome muito longo.";
   if (d.segment.length > limits.segment) e.segment = "Use até 120 caracteres.";
-  if (!has(sizeOptions, d.companySize)) e.companySize = "Selecione o porte da empresa.";
+  if (d.companySize && !has(sizeOptions, d.companySize)) e.companySize = "Opção inválida.";
 
   if (d.contactName.trim().length < 2) e.contactName = "Informe seu nome.";
   else if (d.contactName.length > limits.contactName) e.contactName = "Nome muito longo.";
-  if (!emailRe.test(d.email.trim()) || d.email.length > limits.email) e.email = "Informe um e-mail válido.";
+  if (d.email && (!emailRe.test(d.email.trim()) || d.email.length > limits.email)) e.email = "Confira o e-mail.";
   const digits = d.whatsapp.replace(/\D/g, "");
-  if (d.whatsapp && (digits.length < 10 || digits.length > 13)) e.whatsapp = "Informe o número com DDD.";
+  if (digits.length < 10 || digits.length > 13) e.whatsapp = "Informe o WhatsApp com DDD.";
   if (d.website && (d.website.length > limits.website || !/^(https?:\/\/)?[\w-]+(\.[\w-]+)+\S*$/i.test(d.website.trim())))
     e.website = "Informe um endereço válido, como suaempresa.com.br.";
 
   if (d.details.length > limits.details) e.details = `Use até ${limits.details} caracteres.`;
-  if (d.consent !== true) e.consent = "Para enviar, é preciso concordar com o uso dos dados.";
+  if (d.consent !== true) e.consent = "Não foi possível registrar o aceite da política de privacidade.";
   return e;
-}
-
-export function errorsForStep(d: DiscoveryData, step: number): DiscoveryErrors {
-  const all = validateDiscovery(d);
-  const keys = stepFields[step] ?? [];
-  return Object.fromEntries(Object.entries(all).filter(([k]) => keys.includes(k as keyof DiscoveryData)));
 }
 
 export function maskPhone(v: string) {

@@ -1,6 +1,6 @@
 # MODUS / PROJECT DISCOVERY
 
-Formulário em cinco etapas na seção **Contato** da página inicial (`#contato`).
+Formulário rápido (uma etapa) na seção **Contato** da página inicial (`#contato`): interesse, nome, WhatsApp, empresa, e-mail e mensagem opcionais.
 
 ## Fluxo
 
@@ -34,8 +34,12 @@ Migration: `supabase/migrations/20261215120000_discovery_requests.sql` (já apli
 - `retention_review_at` marca a revisão de retenção em 12 meses, como diz a política de privacidade.
 - Leitura e atualização: só usuários autenticados com perfil ativo em `public.profiles`.
 
+## Integração com o CRM (modus-leads)
+
+Migration `20261215160000_discovery_to_crm.sql`: o gatilho `discovery_requests_to_crm` cria, para cada pedido, uma empresa em `public.companies` (prioridade alta, próxima ação "Responder pedido do site"), os contatos de WhatsApp e e-mail em `public.contacts` e uma atividade com o resumo. Se já existir empresa com o mesmo WhatsApp ou e-mail, o pedido é ligado a ela. Se o CRM falhar, o pedido continua salvo em `discovery_requests`.
+
 ## LGPD
 
-- Consentimento obrigatório e desmarcado por padrão, com link para `/privacidade`.
+- Aviso de privacidade junto ao botão de envio, com link para `/privacidade`; o aceite e a versão da política ficam registrados.
 - Sem mensagens de marketing automáticas.
 - Ao mudar a política, atualize `PRIVACY_VERSION` em `src/lib/discovery.ts`.

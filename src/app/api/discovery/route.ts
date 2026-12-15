@@ -92,13 +92,13 @@ export async function POST(request: Request) {
 
   const record = {
     interest: data.interest,
-    challenge: data.challenge,
+    challenge: data.challenge || null,
     challenge_other: data.challenge === "other" ? clean(data.challengeOther) : null,
     company_name: data.companyName.trim(),
     segment: clean(data.segment),
-    company_size: data.companySize,
+    company_size: data.companySize || null,
     contact_name: data.contactName.trim(),
-    email: data.email.trim().toLowerCase(),
+    email: data.email.trim().toLowerCase() || null,
     whatsapp: data.whatsapp.replace(/\D/g, "") || null,
     website: clean(data.website),
     details: clean(data.details),
@@ -156,8 +156,8 @@ export async function POST(request: Request) {
           ...record,
           labels: {
             interest: labelOf.interest(record.interest),
-            challenge: labelOf.challenge(record.challenge),
-            company_size: labelOf.size(record.company_size),
+            challenge: record.challenge ? labelOf.challenge(record.challenge) : null,
+            company_size: record.company_size ? labelOf.size(record.company_size) : null,
           },
         }),
         signal: AbortSignal.timeout(8000),
