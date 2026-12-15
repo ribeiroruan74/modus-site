@@ -1,167 +1,191 @@
-/** Conteúdo editorial da página inicial. Nada aqui deve ser inventado: só fatos confirmados. */
-import { Globe, Layers, Brain, Workflow, type LucideIcon } from "lucide-react";
-
-export type ProductKey = "web" | "care" | "ai" | "flow";
-
-/* ------------------------------------------------------------------ */
-/* Soluções: os três pilares                                           */
-/* ------------------------------------------------------------------ */
-
-export type Pillar = {
-  key: "web" | "ai" | "flow";
-  label: string;
-  title: string;
-  text: string;
-  benefits: string[];
-  cta: { label: string; href: string };
-};
-
-export const pillars: Pillar[] = [
-  {
-    key: "web",
-    label: "WEB",
-    title: "Presença digital",
-    text: "Presença digital que transmite profissionalismo e transforma visitantes em oportunidades.",
-    benefits: ["Sites institucionais e landing pages", "Experiências pensadas para o celular", "Rápido, acessível e preparado para busca"],
-    cta: { label: "Ver projeto real", href: "#cases" },
-  },
-  {
-    key: "ai",
-    label: "AI",
-    title: "Inteligência artificial",
-    text: "Inteligência artificial aplicada ao atendimento, ao relacionamento e às operações.",
-    benefits: ["Atendimento que responde na hora", "Qualificação de contatos e oportunidades", "Contexto pronto para a sua equipe"],
-    cta: { label: "Experimentar Modus.AI", href: "/demos/modus-ai" },
-  },
-  {
-    key: "flow",
-    label: "FLOW",
-    title: "Automação de processos",
-    text: "Automações que conectam ferramentas, organizam processos e reduzem tarefas manuais.",
-    benefits: ["Integração entre sistemas e planilhas", "Fluxos com etapas, regras e registros", "Menos retrabalho e cópia manual"],
-    cta: { label: "Experimentar Modus.Flow", href: "/demos/modus-flow" },
-  },
-];
+/**
+ * Conteúdo editorial da página inicial.
+ * Nada aqui deve ser inventado: só fatos confirmados pela Modus.
+ */
+import { Brain, Globe, Workflow, type LucideIcon } from "lucide-react";
 
 /* ------------------------------------------------------------------ */
-/* Produtos                                                            */
+/* Áreas de atuação                                                    */
 /* ------------------------------------------------------------------ */
 
-export type Product = {
-  key: ProductKey;
+export type AreaKey = "digital" | "ai" | "automation";
+
+export type Area = {
+  key: AreaKey;
+  index: string;
   name: string;
-  headline: string;
-  text: string;
-  model: string;
-  features: string[];
+  short: string;
+  description: string;
+  services: string[];
+  Icon: LucideIcon;
+  /** Link de apoio (demonstração ou projeto) */
+  proof: { label: string; href: string };
 };
 
-export const products: Product[] = [
+export const areas: Area[] = [
   {
-    key: "web",
-    name: "modus.web",
-    headline: "Sites e experiências digitais.",
-    text: "Criação de sites institucionais, landing pages e experiências digitais sob medida, do conteúdo à publicação.",
-    model: "Projeto com compra única.",
-    features: ["Sites institucionais", "Landing pages", "Guias e experiências digitais"],
+    key: "digital",
+    index: "01",
+    name: "Soluções digitais",
+    short: "Digital",
+    description: "Transformamos negócios em experiências digitais.",
+    services: [
+      "Sites institucionais",
+      "Landing pages",
+      "E-commerce",
+      "Catálogos digitais",
+      "Plataformas web",
+      "Sistemas personalizados",
+      "Experiências digitais",
+    ],
+    Icon: Globe,
+    proof: { label: "Ver projeto desenvolvido", href: "#projetos" },
   },
   {
     key: "ai",
-    name: "modus.ai",
-    headline: "Agentes inteligentes para atender e qualificar.",
-    text: "Agentes de IA para atendimento, qualificação de contatos e relacionamento, com passagem organizada para a sua equipe.",
-    model: "Projeto sob medida.",
-    features: ["Atendimento", "Qualificação", "Relacionamento"],
+    index: "02",
+    name: "Inteligência artificial",
+    short: "IA",
+    description: "Aplicamos inteligência para tornar empresas mais eficientes.",
+    services: [
+      "Agentes inteligentes",
+      "Assistentes empresariais",
+      "Atendimento inteligente",
+      "Qualificação de leads",
+      "Organização de informações",
+      "IA integrada a processos",
+    ],
+    Icon: Brain,
+    proof: { label: "Abrir demonstração de IA", href: "/demos/modus-ai" },
   },
   {
-    key: "flow",
-    name: "modus.flow",
-    headline: "Processos que acontecem sozinhos.",
-    text: "Automação de processos e integração de ferramentas para que a informação circule sem retrabalho.",
-    model: "Projeto sob medida.",
-    features: ["Integrações", "Automação de tarefas", "Fluxos com regras"],
-  },
-  {
-    key: "care",
-    name: "modus.care",
-    headline: "Sua presença digital, sempre em dia.",
-    text: "Gestão e manutenção contínua da presença digital: hospedagem, atualizações e acompanhamento por assinatura.",
-    model: "Assinatura.",
-    features: ["Hospedagem", "Manutenção", "Acompanhamento"],
+    key: "automation",
+    index: "03",
+    name: "Automação e integrações",
+    short: "Automação",
+    description: "Conectamos processos, sistemas e operações.",
+    services: [
+      "Automação de processos",
+      "Integrações entre sistemas",
+      "Automação comercial",
+      "Distribuição de leads",
+      "Integrações com CRMs",
+      "Notificações",
+      "Fluxos operacionais personalizados",
+    ],
+    Icon: Workflow,
+    proof: { label: "Abrir demonstração de automação", href: "/demos/modus-flow" },
   },
 ];
 
-export const productIcons: Record<ProductKey, LucideIcon> = {
-  web: Globe,
-  care: Layers,
-  ai: Brain,
-  flow: Workflow,
-};
+/* ------------------------------------------------------------------ */
+/* Apresentação: como a operação muda                                  */
+/* ------------------------------------------------------------------ */
+
+export const shifts = [
+  { from: "Processos manuais e repetitivos", to: "Fluxos automatizados" },
+  { from: "Ferramentas que não conversam", to: "Sistemas integrados" },
+  { from: "Contatos sem resposta", to: "Atendimento organizado" },
+] as const;
 
 /* ------------------------------------------------------------------ */
 /* Processo                                                            */
 /* ------------------------------------------------------------------ */
 
 export const steps = [
-  { n: "01", title: "Diagnóstico", text: "Entendemos a operação e identificamos oportunidades." },
-  { n: "02", title: "Estratégia", text: "Definimos a solução mais adequada ao negócio." },
-  { n: "03", title: "Desenvolvimento", text: "Construímos e implementamos a solução." },
-  { n: "04", title: "Evolução", text: "Acompanhamos os resultados e identificamos melhorias." },
-] as const;
-
-export const principles = [
-  { title: "Problema antes da ferramenta", text: "Cada projeto começa pela operação real do cliente, não por uma tecnologia escolhida de antemão." },
-  { title: "Simplicidade", text: "Tecnologia deve reduzir a complexidade do dia a dia, não acrescentar mais uma camada a ela." },
-  { title: "Evolução contínua", text: "Entregar é o começo. Acompanhamos o uso e ajustamos o que pode funcionar melhor." },
+  { n: "01", title: "Entender", text: "Conhecemos o negócio e identificamos os desafios." },
+  { n: "02", title: "Planejar", text: "Definimos a solução, o escopo e as possibilidades tecnológicas." },
+  { n: "03", title: "Desenvolver", text: "Construímos e implementamos a solução." },
+  { n: "04", title: "Entregar", text: "Testamos, validamos e orientamos a utilização." },
 ] as const;
 
 /* ------------------------------------------------------------------ */
-/* Cases                                                               */
+/* Projetos e demonstrações                                            */
 /* ------------------------------------------------------------------ */
 
 /**
- * Para publicar um novo case: adicione um item com status "publicado",
- * coloque as imagens em /public/cases/<slug>/ e descreva apenas o que foi
- * entregue. Não inclua resultados, métricas ou depoimentos sem autorização.
+ * Portfólio. Para adicionar um projeto:
+ * 1. coloque as imagens em /public/projetos/<slug>/ (ou /public/cases/<slug>/);
+ * 2. adicione um item abaixo com `kind: "projeto"` (entregue a um cliente,
+ *    publicado com autorização) ou `kind: "demonstracao"` (conceito da Modus);
+ * 3. descreva só o que foi entregue. Sem resultados, métricas ou depoimentos
+ *    que não tenham sido autorizados.
  */
-export type CaseItem = {
+export type ProjectKind = "projeto" | "demonstracao";
+
+export type Project = {
   slug: string;
   name: string;
+  kind: ProjectKind;
+  area: AreaKey;
   category: string;
-  location?: string;
   summary: string;
-  deliverables: string[];
-  products: ProductKey[];
-  /** Capturas de tela do produto real (formato celular). */
-  screens: { src: string; alt: string }[];
+  highlights: string[];
+  /** Capturas de tela reais (formato celular, 600x1299). */
+  screens?: { src: string; alt: string }[];
   cover?: { src: string; alt: string };
-  url?: string;
+  link: { href: string; label: string; external?: boolean };
+  /** Destaque ocupa a largura toda no portfólio. */
+  featured?: boolean;
 };
 
-export const cases: CaseItem[] = [
+export const kindLabel: Record<ProjectKind, string> = {
+  projeto: "Projeto desenvolvido",
+  demonstracao: "Demonstração interativa",
+};
+
+export const projects: Project[] = [
   {
     slug: "flat-do-mar",
     name: "Flat do Mar",
+    kind: "projeto",
+    area: "digital",
     category: "Hospitalidade · Guia digital",
-    location: "Muro Alto, Pernambuco",
     summary:
-      "Guia digital para os hóspedes de um flat no Makia Beach Experience. Tudo o que a estadia pede, reunido em uma experiência pensada para o celular.",
-    deliverables: [
+      "Projeto digital de guia para hóspedes, reunindo informações úteis da hospedagem e facilitando o acesso por QR Code.",
+    highlights: [
       "Guia digital para hóspedes",
-      "Organização das informações da estadia",
-      "Experiência mobile-first",
-      "Hospedagem, praias, marés, gastronomia e passeios da região",
+      "Informações da estadia organizadas",
+      "Experiência pensada para o celular",
+      "Praias, marés, gastronomia e passeios da região",
     ],
-    products: ["web"],
     screens: [
       { src: "/cases/flat-do-mar/guia-inicio.webp", alt: "Tela inicial do guia do Flat do Mar no celular" },
       { src: "/cases/flat-do-mar/guia-gastronomia.webp", alt: "Seção Onde comer do guia, com restaurantes próximos" },
       { src: "/cases/flat-do-mar/guia-praias.webp", alt: "Seção Experiências e praias do guia" },
     ],
     cover: { src: "/cases/flat-do-mar/makia-piscina.webp", alt: "Piscina do Makia Beach Experience, onde fica o Flat do Mar" },
-    url: "https://flat-do-mar.vercel.app/#makia",
+    link: { href: "https://flat-do-mar.vercel.app/#makia", label: "Ver projeto ao vivo", external: true },
+    featured: true,
+  },
+  {
+    slug: "modus-ai",
+    name: "Modus.AI",
+    kind: "demonstracao",
+    area: "ai",
+    category: "Inteligência artificial · Atendimento",
+    summary: "Demonstração de inteligência artificial para atendimento e qualificação.",
+    highlights: ["Conversa com texto livre ou cenários prontos", "Dados identificados em tempo real", "Qualificação da oportunidade"],
+    link: { href: "/demos/modus-ai", label: "Abrir demonstração" },
+  },
+  {
+    slug: "modus-flow",
+    name: "Modus.Flow",
+    kind: "demonstracao",
+    area: "automation",
+    category: "Automação · Integrações",
+    summary: "Demonstração de automação e integração de processos.",
+    highlights: ["Fluxo com nós conectados", "Etapas executadas automaticamente", "Logs e histórico de execução"],
+    link: { href: "/demos/modus-flow", label: "Abrir demonstração" },
   },
 ];
 
-/** Projetos em andamento que ainda não podem ser divulgados. */
-export const casesInApproval = 1;
+/* ------------------------------------------------------------------ */
+/* Sobre                                                               */
+/* ------------------------------------------------------------------ */
+
+export const aboutFacts = [
+  { title: "Soluções personalizadas", text: "Cada projeto parte do desafio de um negócio, não de um produto pronto." },
+  { title: "Três áreas integradas", text: "Desenvolvimento digital, inteligência artificial e automação trabalhando juntos." },
+  { title: "Projetos com suporte opcional", text: "Trabalhamos por projeto. Depois da entrega, o suporte continua se você quiser." },
+] as const;

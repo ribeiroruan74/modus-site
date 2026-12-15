@@ -98,10 +98,10 @@ export function Header() {
 
           <div className="flex items-center gap-2">
             <a
-              href="#contato"
+              href={siteConfig.cta.href}
               className="group hidden items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-sm font-medium text-carbon transition-colors duration-300 hover:bg-soft sm:inline-flex"
             >
-              Vamos conversar
+              {siteConfig.cta.label}
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
             </a>
             <button
@@ -169,11 +169,11 @@ export function Header() {
                 transition={{ duration: 0.5, ease, delay: 0.35 }}
               >
                 <a
-                  href="#contato"
+                  href={siteConfig.cta.href}
                   onClick={() => setOpen(false)}
                   className="flex min-h-14 items-center justify-center gap-2 rounded-full bg-lime font-medium text-carbon"
                 >
-                  Vamos conversar <ArrowUpRight className="h-4 w-4" aria-hidden />
+                  {siteConfig.cta.label} <ArrowUpRight className="h-4 w-4" aria-hidden />
                 </a>
                 <p className="mt-5 text-center text-xs text-graphite">{siteConfig.slogan}</p>
               </motion.div>

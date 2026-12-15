@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { MASCOT_BODY, MASCOT_EYES, MASCOT_VIEWBOX, WORDMARK_DOT, WORDMARK_LETTERS, WORDMARK_VIEWBOX } from "@/components/brand/marks";
 
-export const alt = "MODUS SOLUTIONS — Tecnologia para negócios.";
+export const alt = "MODUS SOLUTIONS | Soluções Digitais, IA e Automação";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,10 +15,10 @@ export default function OpengraphImage() {
             <path d={WORDMARK_DOT} fill="#D5FA72" />
           </svg>
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ fontSize: 78, fontWeight: 700, lineHeight: 1, letterSpacing: -3, display: "flex", flexWrap: "wrap" }}>
-              Uma nova forma de fazer&nbsp;<span style={{ color: "#D5FA72" }}>negócios.</span>
+            <div style={{ fontSize: 60, fontWeight: 700, lineHeight: 1.02, letterSpacing: -2.5, display: "flex", flexWrap: "wrap" }}>
+              Tecnologia que transforma a forma como empresas fazem&nbsp;<span style={{ color: "#D5FA72" }}>negócios.</span>
             </div>
-            <div style={{ marginTop: 28, fontSize: 28, color: "#777C78" }}>Sites, inteligência artificial e automações.</div>
+            <div style={{ marginTop: 28, fontSize: 26, color: "#777C78" }}>Soluções digitais, inteligência artificial e automação.</div>
           </div>
         </div>
         <div style={{ display: "flex", flex: 1, alignItems: "center", justifyContent: "center", background: "#D5FA72" }}>

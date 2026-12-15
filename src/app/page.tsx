@@ -2,14 +2,15 @@ import { siteConfig } from "@/config/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
-import { Manifesto } from "@/components/sections/Manifesto";
+import { Intro } from "@/components/sections/Intro";
 import { Solutions } from "@/components/sections/Solutions";
-import { Products } from "@/components/sections/Products";
 import { Demos } from "@/components/sections/Demos";
-import { Cases } from "@/components/sections/Cases";
+import { Projects } from "@/components/sections/Projects";
 import { Process } from "@/components/sections/Process";
+import { Discovery } from "@/components/sections/Discovery";
 import { About } from "@/components/sections/About";
-import { Contact } from "@/components/sections/Contact";
+import { FinalCta } from "@/components/sections/FinalCta";
+import { areas } from "@/content/home";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -20,6 +21,7 @@ const jsonLd = {
   description: siteConfig.description,
   url: siteConfig.url,
   logo: `${siteConfig.url}/icon.svg`,
+  knowsAbout: areas.map((a) => a.name),
   ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
   ...(siteConfig.contact.whatsapp ? { telephone: `+${siteConfig.contact.whatsapp}` } : {}),
   ...(Object.values(siteConfig.social).some(Boolean)
@@ -33,14 +35,14 @@ export default function Home() {
       <Header />
       <main id="conteudo">
         <Hero />
-        <Manifesto />
+        <Intro />
         <Solutions />
-        <Products />
         <Demos />
-        <Cases />
+        <Projects />
         <Process />
+        <Discovery />
         <About />
-        <Contact />
+        <FinalCta />
       </main>
       <Footer />
       <script
